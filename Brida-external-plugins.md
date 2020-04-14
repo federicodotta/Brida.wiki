@@ -15,7 +15,7 @@ By copying the generated code in your own external plugin you can call directly 
 
 Remember that you must use both plugins, your external custom plugin and Brida itself, because your custom plugin uses the bridge that is loaded by Brida main plugin.
 
-An example of Java external plugin that encrypt the parameter "test" and decrypt the body of the response using Brida is the following one:
+An example of Java external plugin that encrypts the parameter "test" and decrypts the body of the response using Brida is the following one:
 
 ```Java
 package burp;
