@@ -1,6 +1,6 @@
 * [Home](https://github.com/federicodotta/Brida/wiki/Home)
 * [Installation](https://github.com/federicodotta/Brida/wiki/Installation)
-* [Brida components](https://github.com/federicodotta/Brida/wiki/Brida-components
+* [Brida components](https://github.com/federicodotta/Brida/wiki/Brida-components)
 * [Start](https://github.com/federicodotta/Brida/wiki/Start)
 * [JS Editor](https://github.com/federicodotta/Brida/wiki/JS-Editor)
 * [Hooks and Functions](https://github.com/federicodotta/Brida/wiki/Hooks-and-functions)

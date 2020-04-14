@@ -15,7 +15,7 @@ After the installation of Brida and of its requirements, in order to be able to 
 	*	Via USB, simply connecting your iOS device to your computer (not all OSes are supported)
 	*	Remotely. In this case you have to connect to your device using SSH, forwarding the local TCP port 27042. On Linux this task can be accomplished with the following command: "ssh -L 27042:127.0.0.1:27042 #IP_OF_IOS_DEVICE". On Windows you can use Putty and configure the connection as follows:
 
-![start-1](https://github.com/federicodotta/Brida/blob/master/images/Start1.PNG)
+![start-1](https://github.com/federicodotta/Brida/blob/master/images/Start1.png)
 
 The Frida server binary can also be installed from a Cydia repository, but we prefer to manually download the binary and upload it on the device to have more control over the process.
 
@@ -60,7 +60,7 @@ After launching the application by clicking it in the device, it remains stuck w
 
 Now that you have configured your testing environment, it’s time to configure Brida itself. Let’g go to the “Configurations” tab of Brida.
 
-![start-2](https://github.com/federicodotta/Brida/blob/master/images/Start2.PNG)
+![start-2](https://github.com/federicodotta/Brida/blob/master/images/Start2.png)
 
 Here, you have to supply the following configuration parameters:
 
@@ -104,18 +104,18 @@ All these files are compiled with frida-compile on compile&spawn/compile&attach 
 
 When the user starts the analysis on a new application, he should click on "Load default JS files" to load these files in a target directory as follows:
 
-![start-3](https://github.com/federicodotta/Brida/blob/master/images/Start3.PNG)
+![start-3](https://github.com/federicodotta/Brida/blob/master/images/Start3.png)
 
 The user could add his own hooks/functions/exports to *brida.js* file and after closing and reopening Burp Suite he can use the "Select folder" button to load the edited Brida JS files.
 
 
 ## Start the analysis
 
-![start-4](https://github.com/federicodotta/Brida/blob/master/images/Start4.PNG)
+![start-4](https://github.com/federicodotta/Brida/blob/master/images/Start4.png)
 
 To execute our application with Brida we simply need to click first on "Start Server", which starts the Pyro4 server, and then we have to click on "Spawn application"/"Complie & Spanwn" if we want to spawn the application or on "Attach application"/"Compile & Attach" if you want to attach to a running application. Brida uses frida-compile to allow the user to work on a "thin" JS file but consequently it needs to compile his own JS files (copied using the "Load default JS files" button) before starting/attaching to the application. If the compiled JS file is not present in the working folder Brida automatically compiles before spawning/attaching. Then, if the user modifies one of the JS files and want to use his modifications he has to use on of the "Compile & ..." buttons. Otherwise older compiled file will be used (the user has the choice to recompile or not because compilation requires many seconds and if the users did not modify anything it is a waste of time to recompile on any spawn/attach operation).
 
-![start-5](https://github.com/federicodotta/Brida/blob/master/images/Start5.PNG)
+![start-5](https://github.com/federicodotta/Brida/blob/master/images/Start5.png)
 
 From the same button panel, we can:
 
@@ -124,6 +124,6 @@ From the same button panel, we can:
 3.	Detach ALL the frida hooks (but the Frida function called does not work reliably...)
 4.	Clear Brida console
 
-![start-6](https://github.com/federicodotta/Brida/blob/master/images/Start6.PNG)
+![start-6](https://github.com/federicodotta/Brida/blob/master/images/Start6.png)
 
 Brida automatically remembers the last configurations values between Burp Suite startups and shutdowns. Anyhow, it can be useful to save settings in order to be able to save and reload settings when working with different projects. You can save and load settings using "Save settings to file" and "Load settings from file" buttons.
