@@ -1,6 +1,6 @@
 # Use Brida engine from an external Burp Suite plugin
 
-Thanks to the new Brida engine for custom plugins in most situations it is not necessary to code an external plugin. In particual situations it may be necessary (or more comfortable) to code an external plugin. In these situations it is possible to use Brida engine from our custom plugin, using Brida main plugin to handle the communication with the device and focusing in the external plugin only on the specific task.
+Thanks to the new Brida engine for custom plugins, in most situations it is not necessary to code an external plugin. But we can find ourself in a particular situation in which it may be necessary (or more comfortable) to code an external plugin. In these situations it is possible to use the Brida engine from our external custom plugin, using Brida main plugin to handle the communication with the device and focusing in the external plugin only on the specific task we need.
 
 From the "Generate stubs" tab of Burp Suite it is possible to generate Java and Python code that can be copied and pasted in our external plugin to use Brida engine.
 
@@ -8,14 +8,14 @@ From the "Generate stubs" tab of Burp Suite it is possible to generate Java and 
 
 ![generate-stub-2](https://github.com/federicodotta/Brida/blob/master/images/GenerateStub2.PNG)
 
-By copying the generated code in your own extenal plugin you can call directly Frida exports, as for the Brida internal custom plugins, taking advantage of the bridge created and handled by Brida main plugin. In the generated code you have to replace:
+By copying the generated code in your own external plugin you can call directly Frida exports, as for the Brida internal custom plugins, taking advantage of the bridge created and handled by Brida main plugin. In the generated code it is necessary to replace only:
 
 *	"METHOD_NAME", highlighted in green, with the name of the Frida exported function that you want to use
 *	"METHOD_ARG_1", "METHOD_ARG_2", ..., highlighted in blue, with the arguments (if any) of the Frida exported function that you want to use
 
-Remember that you have to use both plugins, your external custom plugin and Brida itself, because your custom plugin uses the bridge that is loaded by Brida main plugin.
+Remember that you must use both plugins, your external custom plugin and Brida itself, because your custom plugin uses the bridge that is loaded by Brida main plugin.
 
-An example of Java external plugin that encrypt the paramater "test" and decrypt the body of the response using Brida is the following one:
+An example of Java external plugin that encrypt the parameter "test" and decrypt the body of the response using Brida is the following one:
 
 ```Java
 package burp;
