@@ -1,5 +1,6 @@
 * [Home](https://github.com/federicodotta/Brida/wiki/Home)
 * [Installation](https://github.com/federicodotta/Brida/wiki/Installation)
+* [Build](https://github.com/federicodotta/Brida/wiki/Build)
 * [Brida components](https://github.com/federicodotta/Brida/wiki/Brida-components)
 * [Start](https://github.com/federicodotta/Brida/wiki/Start)
 * [JS Editor](https://github.com/federicodotta/Brida/wiki/JS-Editor)
@@ -12,3 +13,4 @@
 	* [JButton plugins](https://github.com/federicodotta/Brida/wiki/JButton-internal-plugin)
 * [Brida external plugins](https://github.com/federicodotta/Brida/wiki/Brida-external-plugins)
 * [Debug Frida exports](https://github.com/federicodotta/Brida/wiki/Debugging-Frida-functions)
+* [Troubleshooting](https://github.com/federicodotta/Brida/wiki/Troubleshooting)

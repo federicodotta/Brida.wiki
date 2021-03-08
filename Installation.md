@@ -1,7 +1,7 @@
 # Requirements
 
 1.	[Burp Suite](https://portswigger.net/burp), any version, professional and community. Burp Suite 2.X works only from version v2020.2.1 due to a bug in a shared library between Burp Suite and Brida
-2.	Python, version 2.7 or version 3.X, with pip
+2.	Python, version 2.7 or version 3.X, with pip (virtual environments are supported)
 3.	[Frida](https://frida.re/docs/installation/) - pip install frida-tools
 4.	[Pyro4](https://pypi.org/project/Pyro4/) - pip install Pyro4
 5.	[frida-compile](https://github.com/frida/frida-compile) and consequenly Node.js and npm - npm install frida-compile
