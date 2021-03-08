@@ -39,6 +39,3 @@ Brida is a [Maven](https://maven.apache.org/) project. Building Brida with Maven
 	7. *Run*
 5. Build Brida (from the second time on)
 	1. Right click on Brida project -> Run As -> Maven build
-	2. Write "package" in *Goals* field
-	3. Check *Skip Tests* option
-	4. *Run*
