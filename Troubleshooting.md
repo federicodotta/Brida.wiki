@@ -1,6 +1,6 @@
 # Troubleshooting
 
-## "Start server" once clicked don't do anything
+## "Start server" once clicked doesn't do anything
 
 Check if you have installed all Brida dependencies (python, frida, pyro4), globally or in the chosen python virtual environemnt. Probably **pyro4** has not been installed.
 
