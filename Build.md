@@ -7,7 +7,7 @@ Brida is a [Maven](https://maven.apache.org/) project. Building Brida with Maven
 1. Download the [last release](https://github.com/federicodotta/RSyntaxTextArea/releases) from my fork of RSyntaxTextArea
 2. Go to Brida main folder, that contains Maven pom.xml file
 3. Install the local dependency in Maven:
-	* mvn install:install-file -Dfile="rsyntaxtextarea-2.6.1.edited.jar" -DgroupId="com.fifesoft" -DartifactId="rsyntaxtextarea" -Dversion="2.6.1.edited" –Dpackaging="jar"
+	* mvn install:install-file –Dpackaging="jar" -Dfile="rsyntaxtextarea-2.6.1.edited.jar" -DgroupId="com.fifesoft" -DartifactId="rsyntaxtextarea" -Dversion="2.6.1.edited"
 4. Build Brida:
 	* mvn package -Dmaven.test.skip=true
 
