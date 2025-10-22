@@ -27,12 +27,11 @@ Brida plugis has the following tabs, described in the following sections:
 
 Configuration tab includes all the settings necessary to Brida to work properly:
 
-*	Full path of the python binary
+*	Full path of the python binary or of the python virtual environment
 *	Host and port in which Pyro4 server will listen
-*	Full path of the frida-compile binary
-*	Folder that contains all the Brida JS files
-*	Application ID of the app that we are going to inspect
-*	Type of connection (local for local processes, USB for processes executed on a USB-connected device, Remote for processes executed on an remote device through a port redirection)
+*	Folder that contains all the Brida JS files (that Brida itself creates with the "Create default JS files button")
+*	Application ID / PID of the app that we are going to inspect
+*	Type of connection (local for local processes, USB for processes executed on a USB-connected device, Remote for processes executed on an remote device through a port redirection, Host for processes executed on an remote device supplying host and port, Device using device ID)
 
 ## JS Editor
 
