@@ -1,10 +1,10 @@
 # Requirements
 
-1.	[Burp Suite](https://portswigger.net/burp), any version, professional and community. Burp Suite 2.X works only from version v2020.2.1 due to a bug in a shared library between Burp Suite and Brida
-2.	Python, version 2.7 or version 3.X, with pip (virtual environments are supported)
-3.	[Frida](https://frida.re/docs/installation/) - pip install frida-tools
-4.	[Pyro4](https://pypi.org/project/Pyro4/) - pip install Pyro4
-5.	[frida-compile](https://github.com/frida/frida-compile) and consequenly Node.js and npm - npm install frida-compile (**!!! use version 10.2.5, last version of frida-compile do not work at the moment, debug in progress... !!!**)
+1.	[Burp Suite](https://portswigger.net/burp), professional or community. 
+2.	Python with pip (virtual environments are supported)
+3.	[Frida](https://frida.re/docs/installation/) - pip install frida frida-tools
+4.	[Pyro4](https://pypi.org/project/Pyro4/) - pip install pyro4
+5.	NodeJS and npm, in the system PATH (in MacOS this can be challenging; refer to [this link](https://github.com/ersiner/osx-env-sync/issues/1#issuecomment-230053839) if you have issues with this point)
 
 # Installation from Burp Suite BApp Store
 
@@ -14,6 +14,8 @@
 4.	Select "Brida, Burp to Frida bridge"
 5. 	Click "Install"
 
+*Updates in BApp Store require time. Checks on GitHub for latest version.*
+
 # Installation from GitHub
 
 1.	Download the last release of Brida: https://github.com/federicodotta/Brida/releases
@@ -22,4 +24,3 @@
 4.	Open Extensions subtab
 5.	Click "Add"
 6. 	Click "Select file" in the "Extension Details" section, select Brida release jar and install the plugin
-
