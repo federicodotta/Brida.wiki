@@ -8,22 +8,20 @@ After the installation of Brida and of its requirements, in order to be able to 
 
 ####  Setting up the mobile environment on a Jailbroken iOS device
 
-1.	Download the right version of the frida server binary from the [official repository](https://github.com/frida/frida/releases) (for example frida-server-XX.X.X-ios-arm64.xz if you have a 64-bit iOS device or frida-server-XX.X.X-ios-arm.xz otherwise)
-2.	Copy the frida-server binary on the device using SCP (depending on the type of Jailbreak, you may need to put frida-server in a binaries folder /bin, /sbin, /usr/bin, etc. or to execute some operations on the binary)
-3.	Execute the frida-server binary on the device using SSH
-4.	The Frida client on your computer must be able to reach the Frida server on the mobile device. This task can be accomplished in two different ways:
-	*	Via USB, simply connecting your iOS device to your computer (not all OSes are supported)
-	*	Remotely. In this case you have to connect to your device using SSH, forwarding the local TCP port 27042. On Linux this task can be accomplished with the following command: "ssh -L 27042:127.0.0.1:27042 #IP_OF_IOS_DEVICE". On Windows you can use Putty and configure the connection as follows:
+1.	Add the frida repository to the package manager in use (Cydia, Sileo, ...). Currently is https://build.frida.re/
+2.  Install last version of frida from the package manager
+3.	The Frida client on your computer must be able to reach the Frida server on the mobile device. This task can be accomplished in many different ways, as usual with frida:
+	*	Via USB, simply connecting your iOS device to your computer (like with `frida -U`)
+	*	Remotely on arbitrary host:port (like with `frida -H`
+	*	Remotely on the frida default port (like with `frida -R`). In this case you have to connect to your device using SSH, forwarding the local TCP port 27042. On Linux this task can be accomplished with the following command: "ssh -L 27042:127.0.0.1:27042 #IP_OF_IOS_DEVICE". On Windows you can use Putty and configure the connection as follows:
 
 ![start-1](https://github.com/federicodotta/Brida/blob/master/images/Start1.png)
-
-The Frida server binary can also be installed from a Cydia repository, but we prefer to manually download the binary and upload it on the device to have more control over the process.
 
 ####  Setting up the mobile environment on a non-Jailbroken iOS device
 
 **Additional requirements**: the IPA of the application and unfortunately a Mac computer/VM
 
-If you want to use Brida and Frida on a non-Jailbroken device you must have the IPA of the application. You need to patch the application with the Frida library ("Frida Gadget") and then install the patched application on your device. The most comfortable way to accomplish this task is to use the great [Objection](https://github.com/sensepost/objection) tool, released by Leon Jacobs. You can find a detailed guide on how patch the application [here](https://github.com/sensepost/objection/wiki/Patching-iOS-Applications).
+If you want to use Brida and Frida on a non-Jailbroken device you must have the IPA of the application. You need to patch the application with the Frida library ("Frida Gadget"), sign the patched application and then install the patched application on your device (a Mac is necessary). [Objection](https://github.com/sensepost/objection) tool, released by Leon Jacobs, offers an easier way to accomplish this task. You can find a detailed guide on how patch the application [here](https://github.com/sensepost/objection/wiki/Patching-iOS-Applications).
 
 After patching the application, you can install and execute it following [this guide](https://github.com/sensepost/objection/wiki/Running-Patched-iOS-Applications). 
 
@@ -45,12 +43,13 @@ After launching the application, it remains stuck waiting for Frida. Now you can
 	*	Remotely. In this case you have to redirect some ports using adb:
 		*	adb forward tcp:27042 tcp:27042
 		*	adb forward tcp:27043 tcp:27043
+	*   Using the device identifier
 
 ####  Setting up the mobile environment on a non-rooted Android device
 
 **Additional requirements**: the APK of the application
 
-If you want to use Brida and Frida on a non-rooted device, you must have the APK of the application. You need to patch the application with the Frida library ("Frida Gadget") and then install the patched application on your device. The most comfortable way to accomplish this task is to use the great [Objection](https://github.com/sensepost/objection) tool, released by Leon Jacobs. You can find a detailed guide on how patch the application [here](https://github.com/sensepost/objection/wiki/Patching-Android-Applications).
+If you want to use Brida and Frida on a non-rooted device, you must have the APK of the application. You need to patch the application with the Frida library ("Frida Gadget"), sign the patched application and then install the patched application on your device. As for iOS applications [Objection](https://github.com/sensepost/objection) tool, released by Leon Jacobs, offers an easier way to accomplish this task. You can find a detailed guide on how patch the application [here](https://github.com/sensepost/objection/wiki/Patching-Android-Applications).
 
 After patching the application, you can install it using adb ("adb install app-patched.apk").
 
@@ -64,32 +63,49 @@ Now that you have configured your testing environment, it’s time to configure 
 
 Here, you have to supply the following configuration parameters:
 
-*	"Python binary path" is the path of the python binary. You can use Python 2.7 or Python 3.X
+*   "Use virtual env" flag allows to choose if you want to supply Python binary path (usually if you use directly the Python interpreter of the system) or if you prefer to use a virtual environment (suggested option)
+*	"Python binary path" is the path of the python binary / "Virtual env folder" is the path of the Python virtual env.
 *	"Pyro host" and "Pyro port" are the host and port on which the Pyro server (used by Brida to bridge Burp Suite and Frida) will be started. In most cases you can leave the default values and Pyro server will be started on localhost:9999.
-* 	"frida-compile path" is the path of the binary of frida-compile. Brida uses a lot of Frida code and we added frida-compile in order to make the user able to put his hooks/functions/exportswork on a small Frida JS file
-*	"Frida JS files folder" is the path of the folder that contains Frida instrumentation JavaScript files with all the Frida and Brida hooks and exports. To properly use Brida you have to start from Brida default files (you can save those files using the "Load default JS files button") and add your own JS code to "brida.js" file. You don't need to edit other JS files, but you can't remove them because they are used by Brida components. We will explain it in more detail in a moment.
+*	"Frida JS files folder" is the path of the folder that contains Frida instrumentation JavaScript files with all the Frida and Brida hooks and exports. To properly use Brida you have to start from Brida default files (you can save those files using the "Create default JS files button") and add your own JS code to "brida.js" file. You don't need to edit other JS files, but you can't remove them because they are used by Brida components. We will explain it in more detail in a moment.
 *	"Application ID (spawn) / PID (attach)": you have to insert application ID of the application you are going to analyze (if you want to spawn the application) or the PID of the application (if you want to attach to the application). We will explain in a moment how to obtain this information from the device. If you patched the application with the Frida gadget you have to insert the value *re.frida.Gadget*.
-*	"Frida Remote"/"Frida USB"/"Frida Local": if you are using Frida USB mode of operation you have to select the "Frida USB" option; if you are using the port forwarding mode you have to choose "Frida Remote"; if you are inspecting an application on you local operating system you have to choose "Frida Local".
+*	"Frida Remote"/"Frida USB"/"Frida Local"/"Frida Host"/"Frida Device": if you are using Frida USB mode of operation you have to select the "Frida USB" option; if you are using the port forwarding mode you have to choose "Frida Remote"; if you are inspecting an application on you local operating system you have to choose "Frida Local"; if you want to supply host and port of Frida you have to choose "Frida Host"; if you want to supply a Device ID you have to choose "Frida Device".
+*   "Host:port (Frida Host) / Device ID (Frida Device)" is the field in which you set the host:port or the device ID if you choose the corresponding options in the previous radio button
 
 ####  Obtaining the Application ID of the target application (spawn mode)
 
-*	**Android**: 
-	-	frida-ps -Uai (assuming frida USB)
-	-	You can extract that information from the APK of the application itself (file: AndroidManifest.xml (decoded), attribute *package* of tag *manifest*)
-*	**iOS**: 
-	-	frida-ps -Rai (assuming frida remote, but sometimes it does not work very well...)
-	-	You can extract that information from the IPA of the application itself (file: Payload/XXX.app/Info.plist, entry: CFBundleIdentifier)
+To dynamically get the Application ID with frida you can use the following commands:
 
-**N.B.** If you are using frida gadget the PID is always *re.frida.Gadget*
+```bash
+frida-ps -Uai # USB connection
+frida-ps -Rai # Remote connection
+frida-ps -H <host:port> -a -i # Host connection
+frida-ps -ai # Local connection
+frida-ps -D <deviceId> -a -i # Device connection
+```
+
+Alternatively, you can get this information statically as follows:
+
+*	**Android**: from the APK of the application itself (file: AndroidManifest.xml (decoded), attribute *package* of tag *manifest*)
+*	**iOS**: from the IPA of the application itself (file: Payload/XXX.app/Info.plist, entry: CFBundleIdentifier)
+
+**N.B.** If you are using frida gadget the application ID is always *re.frida.Gadget*
 
 ####  Obtaining the PID of the target application (attach mode)
 
-*	**Android**: 
-	1.	Launch target application
-	2.	frida-ps -U (assuming frida USB)
-*	**iOS**: 
-	1.	Launch target application
-	2.	frida-ps -R (assuming frida remote)
+To dynamically get the PID with frida you can use the following commands:
+
+```bash
+frida-ps -U # USB connection
+frida-ps -R # Remote connection
+frida-ps -H <host:port> # Host connection
+frida-ps # Local connection
+frida-ps -D <deviceId> # Device connection
+```
+
+Alternatively, you can get this information from a console on target device as follows:
+
+*	**Android**: from adb with `ps -A`
+*	**iOS**: from SSH with `ps -ax`
 
 #### Loading Brida JS files
 
@@ -100,9 +116,9 @@ Brida, in order to work properly, needs many Frida JS hooks packed in the follow
 *	*androidDefaultHooks.js*: this file includes many hooks for Android to handle/bypass common security features that can be enabled in the "Hooks and functions" tab of Brida
 *	*iosDefaultHooks.js*: this file includes many hooks for iOS to handle/bypass common security features that can be enabled in the "Hooks and functions" tab of Brida
 
-All these files are compiled with frida-compile on compile&spawn/compile&attach operations and the resulting JS file is loaded in target process (if the compiled file is not present in the folder the compilation is executed also on spawn/attach operations).
+All these files are compiled with frida-compile on compile&spawn/compile&attach/compile&reloadJS operations and the resulting JS file is loaded in target process (if the compiled file is not present in the folder the compilation is executed also on spawn/attach operations).
 
-When the user starts the analysis on a new application, he should click on "Load default JS files" to load these files in a target directory as follows:
+When the user starts the analysis on a new application, he should click on "Create default JS files" to load these files in a target directory as follows:
 
 ![start-3](https://github.com/federicodotta/Brida/blob/master/images/Start3.png)
 
@@ -113,7 +129,7 @@ The user could add his own hooks/functions/exports to *brida.js* file and after 
 
 ![start-4](https://github.com/federicodotta/Brida/blob/master/images/Start4.png)
 
-To execute our application with Brida we simply need to click first on "Start Server", which starts the Pyro4 server, and then we have to click on "Spawn application"/"Complie & Spanwn" if we want to spawn the application or on "Attach application"/"Compile & Attach" if you want to attach to a running application. Brida uses frida-compile to allow the user to work on a "thin" JS file but consequently it needs to compile his own JS files (copied using the "Load default JS files" button) before starting/attaching to the application. If the compiled JS file is not present in the working folder Brida automatically compiles before spawning/attaching. Then, if the user modifies one of the JS files and want to use his modifications he has to use on of the "Compile & ..." buttons. Otherwise older compiled file will be used (the user has the choice to recompile or not because compilation requires many seconds and if the users did not modify anything it is a waste of time to recompile on any spawn/attach operation).
+To execute our application with Brida we simply need to click first on "Start Server", which starts the Pyro4 server, and then we have to click on "Spawn application"/"Complie & Spanwn" if we want to spawn the application or on "Attach application"/"Compile & Attach" if you want to attach to a running application. Brida uses frida-compile to allow the user to work on a "thin" JS file but consequently it needs to compile his own JS files (copied using the "Load default JS files" button) before starting/attaching to the application (times ago frida-compile was for comfort, from last versions of frida it is necessary). If the compiled JS file is not present in the working folder Brida automatically compiles before spawning/attaching. Then, if the user modifies one of the JS files and want to use his modifications he has to use on of the "Compile & ..." buttons. Otherwise older compiled file will be used (the user has the choice to recompile or not because compilation requires many seconds and if the users did not modify anything it is a waste of time to recompile on any spawn/attach operation).
 
 ![start-5](https://github.com/federicodotta/Brida/blob/master/images/Start5.png)
 
